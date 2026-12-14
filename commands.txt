@@ -1,0 +1,39 @@
+Here is the complete start-to-end set of commands in Windows PowerShell inside `c:\Users\SHARM\myReseacher`:
+
+### 1. One-time setup *(already completed on your PC)*
+```powershell
+# Install llama.cpp (open a new PowerShell terminal afterward so PATH updates)
+winget install -e --id ggml.llamacpp --accept-package-agreements --accept-source-agreements
+
+# Create and activate the virtual environment, then install dependencies
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install openai pymupdf
+```
+
+---
+
+### 2. Daily usage — Option A: GUI (1 terminal)
+```powershell
+.\.venv\Scripts\Activate.ps1
+python readerGUI.py
+```
+In the browser (`http://127.0.0.1:8501`):
+1. Click **Start llama-server** and wait for **Connected**.
+2. Drop or browse a PDF.
+3. Click **Run 3-Pass Analysis** (and ask follow-ups in the **Q&A** tab).
+
+---
+
+### 3. Daily usage — Option B: CLI ([readerAGENT.py](file:///c:/Users/SHARM/myReseacher/readerAGENT.py), 2 terminals)
+
+**Terminal 1** (start the local model server on port `8080`):
+```powershell
+llama-server -hf unsloth/Qwen3.5-9B-GGUF:Q4_K_M -c 32768 --port 8080
+```
+
+**Terminal 2** (run the agent on a PDF):
+```powershell
+.\.venv\Scripts\Activate.ps1
+python readerAGENT.py path\to\paper.pdf
+```

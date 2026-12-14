@@ -1,0 +1,56 @@
+"""Research paper reading agent, running fully locally.
+
+
+# 1. Create the virtual environment (in a folder named .venv)
+python -m venv .venv
+
+# 2. Activate it
+.\.venv\Scripts\Activate.ps1
+
+# 3. Install packages inside it
+pip install openai pymupdf
+
+Setup:
+    1. Install llama.cpp (https://github.com/ggml-org/llama.cpp)
+    2. pip install openai pymupdf
+Terminal 1 (downloads the model from Hugging Face on first run):
+    llama-server -hf unsloth/Qwen3.5-9B-GGUF:Q4_K_M -c 32768
+Terminal 2:
+    python readerAGENT.py paper.pdf
+
+Writes <paper>_review.txt, then opens a Q&A prompt.
+"""
+
+openai
+pdfpymu
+
+"""
+0.llama-server:
+
+winget install -e --id ggml.llamacpp --accept-package-agreements --accept-source-agreements
+
+
+For completeness, here are all the inspection and verification commands I ran around it:
+
+1. Check for `llama-server`, `winget`, GPU, and PATH tools:
+   
+   Get-Command llama-server -ErrorAction SilentlyContinue; winget --version; nvidia-smi --query-gpu=name --format=csv,noheader 2>$null; Get-ChildItem -Path C:\ -Filter "*llama*" -ErrorAction SilentlyContinue
+   $env:PATH -split ';' ; Get-Command choco, scoop, curl, tar -ErrorAction SilentlyContinue | Select-Object Name, Source
+   winget --version; winget list --id ggml.llamacpp -e; winget show ggml.llamacpp
+
+2. Install `llama.cpp`:
+   
+   winget install -e --id ggml.llamacpp --accept-package-agreements --accept-source-agreements
+   
+3. Verify `llama-server` and the updated User `PATH`:
+
+   llama-server --version
+   & "$env:LOCALAPPDATA\Microsoft\WinGet\Links\llama-server.exe" --version; [Environment]::GetEnvironmentVariable("Path", "User") -split ';' | Where-Object { $_ -like "*WinGet*" }
+   & "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\llama-server.exe" --version
+
+
+"""
+run: python readerGUI.py
+""" 
+
+
